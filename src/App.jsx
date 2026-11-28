@@ -9,7 +9,7 @@ import SuccessMessage from "./components/SuccessMessage/SuccessMessage";
 import Cart from "./components/Cart/Cart";
 import { Menu } from "./data";
 import MenuList from "./components/MenuList/MenuList";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 export default function App() {
   const categories = ["All", "Coffee", "Tea", "Bakery"];
@@ -18,7 +18,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
   const [cart, setCart] = useState([]);
-  const placeTimeoutRef = useRef(null);
+
   const [customer, setCustomer] = useState({
     name: "",
     phone: "",
@@ -35,17 +35,25 @@ export default function App() {
   const [lastOrder, setLastOrder] = useState(null);
   const [showErrors, setShowErrors] = useState(false);
 
+  const placeTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(placeTimeoutRef.current);
+    };
+  }, []);
+
   const filteredItems = Menu.filter((item) => {
     const matchCategory = category === "All" || item.category === category;
 
-    const matchSearch = item.name //Cappuchino
-      .toLowerCase() //cappuchino.includes("ca")
-      .includes(search.trim().toLowerCase()); //ca
+    const matchSearch = item.name
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
 
     return matchCategory && matchSearch;
   });
 
-  const sortedItems = filteredItems;
+  const sortedItems = [...filteredItems];
 
   if (sort === "low") {
     sortedItems.sort((a, b) => a.price - b.price);
@@ -190,11 +198,13 @@ export default function App() {
       placeTimeoutRef.current = null;
     }, 2000);
   }
+
   function handleCancelOrder() {
     clearTimeout(placeTimeoutRef.current);
     placeTimeoutRef.current = null;
     setStatus("idle");
   }
+
   function handleNewOrder() {
     setCustomer({
       name: "",
@@ -253,6 +263,7 @@ export default function App() {
               total={total}
             />
           </Panel>
+
           <Panel title="Checkout">
             {status === "idle" && (
               <CheckoutForm
@@ -270,9 +281,12 @@ export default function App() {
             )}
 
             {status === "sending" && (
-              <div>
-                <p>Placing your order...</p>
-                <button onClick={handleCancelOrder}>Cancel Order</button>
+              <div className="sending-order">
+                <p>⏳</p>
+                <h3>Placing your order...</h3>
+                <button className="cancel-order" onClick={handleCancelOrder}>
+                  Cancel Order
+                </button>
               </div>
             )}
 
