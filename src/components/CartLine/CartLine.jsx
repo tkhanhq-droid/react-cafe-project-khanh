@@ -1,8 +1,8 @@
 import "./CartLine.css";
 
-export default function CartLine({ item, onIncrease, onDecrease }) {
+export default function CartLine({ item, onIncrease, onDecrease, ref }) {
   return (
-    <div className="cart-line">
+    <div className="cart-line" ref={ref}>
       <div className="cart-info">
         <h4>{item.name}</h4>
         <p>${item.price.toFixed(2)}</p>

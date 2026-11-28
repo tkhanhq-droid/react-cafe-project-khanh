@@ -1,4 +1,5 @@
 import "./App.css";
+import { flushSync } from "react-dom";
 import Header from "./components/Header/Header";
 import MenuFilters from "./components/MenuFilters/MenuFilters";
 import Panel from "./components/Panel/Panel";
@@ -29,6 +30,8 @@ export default function App() {
   const phoneInputRef = useRef(null);
   const streetInputRef = useRef(null);
   const cityInputRef = useRef(null);
+
+  const cartLineRefs = useRef(new Map());
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -99,20 +102,37 @@ export default function App() {
   }
 
   function handleAddToCart(item) {
-    setCart((prevCart) => {
-      const exists = prevCart.some((product) => product.id === item.id);
+    flushSync(() => {
+      setCart((prevCart) => {
+        const exists = prevCart.some((product) => product.id === item.id);
 
-      if (exists) {
-        const updateCart = prevCart.map((product) =>
-          product.id === item.id
-            ? { ...product, quantity: product.quantity + 1 }
-            : product,
-        );
-        return updateCart;
-      } else {
-        return [...prevCart, { ...item, quantity: 1 }];
-      }
+        if (exists) {
+          const updateCart = prevCart.map((product) => {
+            if (product.id === item.id) {
+              return {
+                ...product,
+                quantity: product.quantity + 1,
+              };
+            } else {
+              return product;
+            }
+          });
+
+          return updateCart;
+        } else {
+          return [...prevCart, { ...item, quantity: 1 }];
+        }
+      });
     });
+
+    const node = cartLineRefs.current.get(item.id);
+
+    if (node) {
+      node.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
   }
 
   function handleQuickAdd(item) {
@@ -291,6 +311,7 @@ export default function App() {
               onIncrease={handleIncrease}
               onDecrease={handleDecrease}
               onClear={handleClear}
+              cartLineRefs={cartLineRefs}
             />
             <OrderSummary
               subtotal={subtotal}
