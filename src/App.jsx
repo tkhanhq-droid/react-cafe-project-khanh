@@ -9,7 +9,7 @@ import SuccessMessage from "./components/SuccessMessage/SuccessMessage";
 import Cart from "./components/Cart/Cart";
 import { Menu } from "./data";
 import MenuList from "./components/MenuList/MenuList";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 export default function App() {
   const categories = ["All", "Coffee", "Tea", "Bakery"];
@@ -18,7 +18,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
   const [cart, setCart] = useState([]);
-
+  const placeTimeoutRef = useRef(null);
   const [customer, setCustomer] = useState({
     name: "",
     phone: "",
@@ -182,14 +182,19 @@ export default function App() {
 
     setStatus("sending");
 
-    setTimeout(() => {
+    placeTimeoutRef.current = setTimeout(() => {
       setOrders((prevOrders) => [newOrder, ...prevOrders]);
       setLastOrder(newOrder);
       setCart([]);
       setStatus("done");
+      placeTimeoutRef.current = null;
     }, 2000);
   }
-
+  function handleCancelOrder() {
+    clearTimeout(placeTimeoutRef.current);
+    placeTimeoutRef.current = null;
+    setStatus("idle");
+  }
   function handleNewOrder() {
     setCustomer({
       name: "",
@@ -264,7 +269,12 @@ export default function App() {
               />
             )}
 
-            {status === "sending" && <p>Placing your order...</p>}
+            {status === "sending" && (
+              <div>
+                <p>Placing your order...</p>
+                <button onClick={handleCancelOrder}>Cancel Order</button>
+              </div>
+            )}
 
             {status === "done" && lastOrder && (
               <SuccessMessage order={lastOrder} onNewOrder={handleNewOrder} />
