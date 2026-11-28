@@ -22,6 +22,7 @@ export default function App() {
 
   const placeTimeoutRef = useRef(null);
   const debounceRef = useRef(null);
+  const nextOrderIdRef = useRef(1);
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -192,7 +193,7 @@ export default function App() {
     }
 
     const newOrder = {
-      id: orders.length + 1,
+      id: nextOrderIdRef.current,
       customer: {
         ...customer,
         address: { ...customer.address },
@@ -209,6 +210,7 @@ export default function App() {
       setLastOrder(newOrder);
       setCart([]);
       setStatus("done");
+      nextOrderIdRef.current += 1;
       placeTimeoutRef.current = null;
     }, 2000);
   }
