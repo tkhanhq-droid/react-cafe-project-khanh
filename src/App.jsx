@@ -16,8 +16,12 @@ export default function App() {
 
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sort, setSort] = useState("default");
   const [cart, setCart] = useState([]);
+
+  const placeTimeoutRef = useRef(null);
+  const debounceRef = useRef(null);
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -35,11 +39,10 @@ export default function App() {
   const [lastOrder, setLastOrder] = useState(null);
   const [showErrors, setShowErrors] = useState(false);
 
-  const placeTimeoutRef = useRef(null);
-
   useEffect(() => {
     return () => {
       clearTimeout(placeTimeoutRef.current);
+      clearTimeout(debounceRef.current);
     };
   }, []);
 
@@ -48,7 +51,7 @@ export default function App() {
 
     const matchSearch = item.name
       .toLowerCase()
-      .includes(search.trim().toLowerCase());
+      .includes(debouncedSearch.trim().toLowerCase());
 
     return matchCategory && matchSearch;
   });
@@ -76,6 +79,17 @@ export default function App() {
   const discount = validCoupon ? subtotal * 0.1 : 0;
 
   const total = subtotal - discount;
+
+  function handleSearchChange(value) {
+    setSearch(value);
+
+    clearTimeout(debounceRef.current);
+
+    debounceRef.current = setTimeout(() => {
+      setDebouncedSearch(value);
+      debounceRef.current = null;
+    }, 300);
+  }
 
   function handleAddToCart(item) {
     setCart((prevCart) => {
@@ -232,7 +246,7 @@ export default function App() {
         search={search}
         sort={sort}
         onCategoryChange={setCategory}
-        onSearchChange={setSearch}
+        onSearchChange={handleSearchChange}
         onSortChange={setSort}
       />
 
