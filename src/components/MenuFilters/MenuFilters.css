@@ -21,9 +21,11 @@
 
 .search {
   flex: 1;
+  min-width: 10rem;
+}
+
+.search input {
   padding: 0.55rem 0.75rem;
-  border: 0.0625rem solid #bdb9b9;
-  border-radius: 0.6rem;
 }
 
 .select {

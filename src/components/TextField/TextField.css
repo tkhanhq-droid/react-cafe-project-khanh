@@ -1,0 +1,20 @@
+.text-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.text-field input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 0.0625rem solid #bdb9b9;
+  border-radius: 0.625rem;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.text-field input:focus {
+  outline: 0.0625rem solid #357cce;
+  border-color: #357cce;
+}

@@ -23,6 +23,7 @@ export default function App() {
   const placeTimeoutRef = useRef(null);
   const debounceRef = useRef(null);
   const nextOrderIdRef = useRef(1);
+  const searchInputRef = useRef(null);
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -247,6 +248,7 @@ export default function App() {
         activeCategory={category}
         search={search}
         sort={sort}
+        searchInputRef={searchInputRef}
         onCategoryChange={setCategory}
         onSearchChange={handleSearchChange}
         onSortChange={setSort}

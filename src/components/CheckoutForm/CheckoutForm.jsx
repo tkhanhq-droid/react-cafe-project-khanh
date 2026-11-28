@@ -1,4 +1,5 @@
 import "./CheckoutForm.css";
+import TextField from "../TextField/TextField";
 
 export default function CheckoutForm({
   customer,
@@ -15,71 +16,66 @@ export default function CheckoutForm({
   return (
     <form className="checkout-form" onSubmit={onSubmit}>
       <div>
-        <label htmlFor="customer-name">Customer name</label>
-        <input
+        <TextField
           id="customer-name"
-          type="text"
+          label="Customer name"
           placeholder="Enter your name"
           value={customer.name}
-          onChange={(e) => onCustomerChange("name", e.target.value)}
+          onChange={(value) => onCustomerChange("name", value)}
         />
         {errors.name && <p>{errors.name}</p>}
       </div>
 
       <div>
-        <label htmlFor="customer-phone">Phone number</label>
-        <input
+        <TextField
           id="customer-phone"
-          type="text"
+          label="Phone number"
           placeholder="Enter your phone number"
           value={customer.phone}
-          onChange={(e) => onCustomerChange("phone", e.target.value)}
+          onChange={(value) => onCustomerChange("phone", value)}
         />
         {errors.phone && <p>{errors.phone}</p>}
       </div>
 
       <div>
-        <label htmlFor="customer-street">Street</label>
-        <input
+        <TextField
           id="customer-street"
-          type="text"
+          label="Street"
           placeholder="Enter street"
           value={customer.address.street}
-          onChange={(e) => onAddressChange("street", e.target.value)}
+          onChange={(value) => onAddressChange("street", value)}
         />
         {errors.street && <p>{errors.street}</p>}
       </div>
 
       <div>
-        <label htmlFor="customer-city">City</label>
-        <input
+        <TextField
           id="customer-city"
-          type="text"
+          label="City"
           placeholder="Enter city"
           value={customer.address.city}
-          onChange={(e) => onAddressChange("city", e.target.value)}
+          onChange={(value) => onAddressChange("city", value)}
         />
         {errors.city && <p>{errors.city}</p>}
       </div>
 
       <div>
-        <label htmlFor="customer-note">Note (optional)</label>
-        <input
+        <TextField
           id="customer-note"
-          type="text"
+          label="Note (optional)"
           placeholder="Enter a note"
           value={customer.note}
-          onChange={(e) => onCustomerChange("note", e.target.value)}
+          onChange={(value) => onCustomerChange("note", value)}
         />
       </div>
+
       <div>
-        <label htmlFor="customer-coupon">Coupon code</label>
-        <input
+        <TextField
           id="customer-coupon"
-          type="text"
+          label="Coupon code"
           placeholder="e.g. REACT10"
           value={coupon}
-          onChange={(e) => onCouponChange(e.target.value)}
+          onChange={onCouponChange}
         />
 
         {coupon.trim() !== "" && (
@@ -90,6 +86,7 @@ export default function CheckoutForm({
           </p>
         )}
       </div>
+
       <button type="submit" disabled={!canSubmit || status === "sending"}>
         {status === "sending" ? "Placing order..." : "Place Order"}
       </button>

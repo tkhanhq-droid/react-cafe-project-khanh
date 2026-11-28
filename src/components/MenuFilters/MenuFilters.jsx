@@ -1,9 +1,12 @@
 import "./MenuFilters.css";
+import TextField from "../TextField/TextField";
+
 export default function MenuFilters({
   categories,
   activeCategory,
   search,
   sort,
+  searchInputRef,
   onCategoryChange,
   onSearchChange,
   onSortChange,
@@ -13,6 +16,7 @@ export default function MenuFilters({
     { value: "low", label: "Price: low to high" },
     { value: "high", label: "Price: high to low" },
   ];
+
   return (
     <div className="btn-select">
       {categories.map((category) => (
@@ -24,16 +28,18 @@ export default function MenuFilters({
           {category}
         </button>
       ))}
-      <input
+
+      <TextField
+        id="menu-search"
         className="search"
         placeholder="Search menu..."
-        type="text"
         value={search}
-        onChange={(e) => onSearchChange(e.target.value)}
+        onChange={onSearchChange}
+        ref={searchInputRef}
       />
+
       <select
         className="select"
-        name=""
         value={sort}
         onChange={(e) => onSortChange(e.target.value)}
       >
