@@ -12,6 +12,10 @@ export default function CheckoutForm({
   onCouponChange,
   onSubmit,
   validCoupon,
+  nameInputRef,
+  phoneInputRef,
+  streetInputRef,
+  cityInputRef,
 }) {
   return (
     <form className="checkout-form" onSubmit={onSubmit}>
@@ -22,6 +26,7 @@ export default function CheckoutForm({
           placeholder="Enter your name"
           value={customer.name}
           onChange={(value) => onCustomerChange("name", value)}
+          ref={nameInputRef}
         />
         {errors.name && <p>{errors.name}</p>}
       </div>
@@ -33,6 +38,7 @@ export default function CheckoutForm({
           placeholder="Enter your phone number"
           value={customer.phone}
           onChange={(value) => onCustomerChange("phone", value)}
+          ref={phoneInputRef}
         />
         {errors.phone && <p>{errors.phone}</p>}
       </div>
@@ -44,6 +50,7 @@ export default function CheckoutForm({
           placeholder="Enter street"
           value={customer.address.street}
           onChange={(value) => onAddressChange("street", value)}
+          ref={streetInputRef}
         />
         {errors.street && <p>{errors.street}</p>}
       </div>
@@ -55,6 +62,7 @@ export default function CheckoutForm({
           placeholder="Enter city"
           value={customer.address.city}
           onChange={(value) => onAddressChange("city", value)}
+          ref={cityInputRef}
         />
         {errors.city && <p>{errors.city}</p>}
       </div>

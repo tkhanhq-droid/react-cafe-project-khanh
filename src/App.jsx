@@ -25,6 +25,11 @@ export default function App() {
   const nextOrderIdRef = useRef(1);
   const searchInputRef = useRef(null);
 
+  const nameInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
+  const streetInputRef = useRef(null);
+  const cityInputRef = useRef(null);
+
   const [customer, setCustomer] = useState({
     name: "",
     phone: "",
@@ -190,6 +195,7 @@ export default function App() {
     }
 
     if (Object.keys(errors).length > 0) {
+      handleFocusError();
       return;
     }
 
@@ -216,6 +222,17 @@ export default function App() {
     }, 2000);
   }
 
+  function handleFocusError() {
+    if (errors.name) {
+      nameInputRef.current.focus();
+    } else if (errors.phone) {
+      phoneInputRef.current.focus();
+    } else if (errors.street) {
+      streetInputRef.current.focus();
+    } else if (errors.city) {
+      cityInputRef.current.focus();
+    }
+  }
   function handleCancelOrder() {
     clearTimeout(placeTimeoutRef.current);
     placeTimeoutRef.current = null;
@@ -295,6 +312,10 @@ export default function App() {
                 onCouponChange={setCoupon}
                 onSubmit={handleSubmit}
                 validCoupon={validCoupon}
+                nameInputRef={nameInputRef}
+                phoneInputRef={phoneInputRef}
+                streetInputRef={streetInputRef}
+                cityInputRef={cityInputRef}
               />
             )}
 
