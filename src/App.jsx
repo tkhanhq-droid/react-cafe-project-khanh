@@ -19,8 +19,17 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sort, setSort] = useState("default");
-  const [cart, setCart] = useState([]);
-
+  const [cart, setCart] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem("cart");
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
   const placeTimeoutRef = useRef(null);
   const debounceRef = useRef(null);
   const nextOrderIdRef = useRef(1);
@@ -78,7 +87,10 @@ export default function App() {
     (total, product) => total + product.quantity,
     0,
   );
-
+  useEffect(() => {
+    document.title =
+      cartCount > 0 ? `(${cartCount}) Bean & Leaf` : "Bean & Leaf";
+  }, [cartCount]);
   const subtotal = cart.reduce(
     (sum, product) => sum + product.price * product.quantity,
     0,
@@ -89,6 +101,23 @@ export default function App() {
   const discount = validCoupon ? subtotal * 0.1 : 0;
 
   const total = subtotal - discount;
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      const tag = document.activeElement?.tagName;
+
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   function handleSearchChange(value) {
     setSearch(value);
