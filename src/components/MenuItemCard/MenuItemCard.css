@@ -105,3 +105,20 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.btn-reviews {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #bdb9b9;
+  border-radius: 0.625rem;
+  background-color: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reviews:hover {
+  background-color: #e5e7eb;
+}

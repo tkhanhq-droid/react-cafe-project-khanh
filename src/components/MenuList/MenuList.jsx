@@ -1,6 +1,11 @@
 import "./MenuList.css";
 import MenuItemCard from "../MenuItemCard/MenuItemCard";
-export default function MenuList({ items, onAddToCart, onQuickAdd }) {
+export default function MenuList({
+  items,
+  onAddToCart,
+  onQuickAdd,
+  onOpenReviews,
+}) {
   return (
     <div className="menu-grid">
       {items.map((item) => (
@@ -9,6 +14,7 @@ export default function MenuList({ items, onAddToCart, onQuickAdd }) {
           item={item}
           onAddToCart={onAddToCart}
           onQuickAdd={onQuickAdd}
+          onOpenReviews={onOpenReviews}
         />
       ))}
     </div>

@@ -1,6 +1,11 @@
 import "./MenuItemCard.css";
 import { useState } from "react";
-export default function MenuItemCard({ item, onAddToCart, onQuickAdd }) {
+export default function MenuItemCard({
+  item,
+  onAddToCart,
+  onQuickAdd,
+  onOpenReviews,
+}) {
   const [showDetails, setShowDetails] = useState(false);
   return (
     <div className="menu-card" onClick={() => setShowDetails((prev) => !prev)}>
@@ -16,6 +21,15 @@ export default function MenuItemCard({ item, onAddToCart, onQuickAdd }) {
       <p className="details">
         {showDetails ? item.description : "Tap Card for details"}
       </p>
+      <button
+        className="btn-reviews"
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenReviews(item.id);
+        }}
+      >
+        Reviews
+      </button>
       <button
         className="btn-add"
         onClick={(e) => {

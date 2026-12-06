@@ -9,7 +9,8 @@ import OrderSummary from "./components/OrderSummary/OrderSummary";
 import SuccessMessage from "./components/SuccessMessage/SuccessMessage";
 import OnlineBanner from "./components/OnlineBanner/OnlineBanner";
 import Cart from "./components/Cart/Cart";
-import { Menu } from "./data";
+import ReviewsPanel from "./components/ReviewsPanel/ReviewsPanel";
+import { fetchMenu } from "./api";
 import MenuList from "./components/MenuList/MenuList";
 import { useState, useRef, useEffect } from "react";
 
@@ -20,6 +21,13 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sort, setSort] = useState("default");
+
+  const [menu, setMenu] = useState([]);
+  const [menuStatus, setMenuStatus] = useState("loading");
+  const [retryCount, setRetryCount] = useState(0);
+
+  const [reviewItemId, setReviewItemId] = useState(null);
+
   const [cart, setCart] = useState(() => {
     try {
       const savedCart = localStorage.getItem("cart");
@@ -86,7 +94,34 @@ export default function App() {
     };
   }, []);
 
-  const filteredItems = Menu.filter((item) => {
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadMenu() {
+      setMenuStatus("loading");
+
+      try {
+        const data = await fetchMenu();
+
+        if (!ignore) {
+          setMenu(data);
+          setMenuStatus("ready");
+        }
+      } catch (error) {
+        if (!ignore) {
+          setMenuStatus("error");
+        }
+      }
+    }
+
+    loadMenu();
+
+    return () => {
+      ignore = true;
+    };
+  }, [retryCount]);
+
+  const filteredItems = menu.filter((item) => {
     const matchCategory = category === "All" || item.category === category;
 
     const matchSearch = item.name
@@ -139,6 +174,10 @@ export default function App() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  function handleRetryMenu() {
+    setRetryCount((prevCount) => prevCount + 1);
+  }
 
   function handleSearchChange(value) {
     setSearch(value);
@@ -344,13 +383,29 @@ export default function App() {
 
       <div className="main-layout">
         <div>
-          {sortedItems.length === 0 ? (
+          {menuStatus === "loading" ? (
+            <div className="menu-grid">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div className="menu-skeleton" key={index}>
+                  <div className="skeleton-image"></div>
+                  <div className="skeleton-line"></div>
+                  <div className="skeleton-line short"></div>
+                </div>
+              ))}
+            </div>
+          ) : menuStatus === "error" ? (
+            <div className="menu-error">
+              <p>Could not load the menu. Please try again.</p>
+              <button onClick={handleRetryMenu}>Retry</button>
+            </div>
+          ) : sortedItems.length === 0 ? (
             <p>No drinks match your search</p>
           ) : (
             <MenuList
               items={sortedItems}
               onAddToCart={handleAddToCart}
               onQuickAdd={handleQuickAdd}
+              onOpenReviews={setReviewItemId}
             />
           )}
         </div>
@@ -411,6 +466,12 @@ export default function App() {
           </Panel>
         </div>
       </div>
+      {reviewItemId !== null && (
+        <ReviewsPanel
+          itemId={reviewItemId}
+          onClose={() => setReviewItemId(null)}
+        />
+      )}
     </div>
   );
 }
