@@ -1,0 +1,45 @@
+.order-tracker {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background-color: #f9fafb;
+  border-radius: 0.75rem;
+}
+
+.tracker-order-id {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tracker-stages {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tracker-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.tracker-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #d1d5db;
+}
+
+.tracker-stage.active {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.tracker-stage.active .tracker-dot {
+  background-color: #16a34a;
+}

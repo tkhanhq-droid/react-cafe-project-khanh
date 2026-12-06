@@ -7,6 +7,7 @@ import OrderHistory from "./components/OrderHistory/OrderHistory";
 import CheckoutForm from "./components/CheckoutForm/CheckoutForm";
 import OrderSummary from "./components/OrderSummary/OrderSummary";
 import SuccessMessage from "./components/SuccessMessage/SuccessMessage";
+import OnlineBanner from "./components/OnlineBanner/OnlineBanner";
 import Cart from "./components/Cart/Cart";
 import { Menu } from "./data";
 import MenuList from "./components/MenuList/MenuList";
@@ -30,6 +31,26 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
+
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    function handleOnline() {
+      setIsOnline(true);
+    }
+
+    function handleOffline() {
+      setIsOnline(false);
+    }
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
+
   const placeTimeoutRef = useRef(null);
   const debounceRef = useRef(null);
   const nextOrderIdRef = useRef(1);
@@ -239,7 +260,7 @@ export default function App() {
     e.preventDefault();
     setShowErrors(true);
 
-    if (status !== "idle" || cart.length === 0) {
+    if (status !== "idle" || cart.length === 0 || !isOnline) {
       return;
     }
 
@@ -307,6 +328,7 @@ export default function App() {
 
   return (
     <div>
+      <OnlineBanner isOnline={isOnline} />
       <Header cartCount={cartCount} />
 
       <MenuFilters
@@ -356,7 +378,7 @@ export default function App() {
                 coupon={coupon}
                 status={status}
                 errors={showErrors ? errors : {}}
-                canSubmit={cart.length > 0}
+                canSubmit={cart.length > 0 && isOnline}
                 onCustomerChange={handleCustomerChange}
                 onAddressChange={handleAddressChange}
                 onCouponChange={setCoupon}
