@@ -1,13 +1,7 @@
 import "./Cart.css";
 import CartLine from "../CartLine/CartLine";
 
-export default function Cart({
-  cart,
-  onIncrease,
-  onDecrease,
-  onClear,
-  cartLineRefs,
-}) {
+export default function Cart({ cart, onIncrease, onDecrease, onClear }) {
   return (
     <div className="cart">
       {cart.length === 0 ? (
@@ -20,13 +14,6 @@ export default function Cart({
               item={item}
               onIncrease={onIncrease}
               onDecrease={onDecrease}
-              ref={(node) => {
-                if (node) {
-                  cartLineRefs.current.set(item.id, node);
-                } else {
-                  cartLineRefs.current.delete(item.id);
-                }
-              }}
             />
           ))}
         </div>

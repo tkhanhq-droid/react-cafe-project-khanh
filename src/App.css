@@ -106,3 +106,14 @@
   color: white;
   cursor: pointer;
 }
+
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .right-panel {
+    width: 100%;
+  }
+}
