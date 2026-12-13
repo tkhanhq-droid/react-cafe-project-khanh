@@ -30,3 +30,10 @@
 .checkout-form .coupon-invalid {
   color: red;
 }
+.checkout-form {
+  min-width: 0;
+}
+
+.checkout-form button {
+  min-height: 2.75rem;
+}

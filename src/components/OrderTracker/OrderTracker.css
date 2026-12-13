@@ -43,3 +43,21 @@
 .tracker-stage.active .tracker-dot {
   background-color: #16a34a;
 }
+.tracker-stage {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+  .order-tracker {
+    padding: 0.75rem;
+  }
+
+  .tracker-stages {
+    gap: 0.25rem;
+  }
+
+  .tracker-stage {
+    font-size: 0.7rem;
+  }
+}

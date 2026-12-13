@@ -26,3 +26,11 @@
   border-top: 0.0625rem solid #e5e7eb;
   font-weight: 600;
 }
+.summary-row {
+  min-width: 0;
+}
+
+.summary-row span {
+  text-align: right;
+  overflow-wrap: anywhere;
+}

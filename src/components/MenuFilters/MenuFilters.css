@@ -34,3 +34,32 @@
   border-radius: 0.6rem;
   background-color: white;
 }
+.cat,
+.select {
+  min-height: 2.5rem;
+}
+
+@media (max-width: 600px) {
+  .btn-select {
+    gap: 0.45rem;
+  }
+
+  .cat {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .search input {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .select {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+}

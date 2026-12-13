@@ -122,3 +122,46 @@
 .btn-reviews:hover {
   background-color: #e5e7eb;
 }
+.menu-card {
+  min-width: 0;
+}
+
+.btn-add,
+.btn-quickAdd,
+.btn-reviews {
+  min-height: 2.5rem;
+  touch-action: manipulation;
+}
+
+@media (max-width: 600px) {
+  .menu-card {
+    padding: 0.65rem;
+  }
+
+  .item-emoji {
+    padding: 0.85rem 0.5rem;
+    font-size: 2rem;
+  }
+
+  .item-name {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .item-info,
+  .details {
+    font-size: 0.8rem;
+  }
+
+  .badge-popular,
+  .badge-soldOut {
+    top: 0.35rem;
+    right: 0.35rem;
+    font-size: 0.65rem;
+  }
+
+  .btn-add,
+  .btn-quickAdd {
+    padding: 0.5rem 0.65rem;
+  }
+}

@@ -22,3 +22,13 @@
   background-color: #f3f4f6;
   cursor: pointer;
 }
+@media (max-width: 600px) {
+  .cart-items {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .cart-clear {
+    min-height: 2.5rem;
+  }
+}

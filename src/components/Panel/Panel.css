@@ -13,3 +13,16 @@
 .panel-content {
   margin-top: 0.5rem;
 }
+.panel {
+  min-width: 0;
+}
+
+.panel-content {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 0.85rem;
+  }
+}
