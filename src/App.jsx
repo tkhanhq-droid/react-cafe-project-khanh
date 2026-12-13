@@ -1,5 +1,4 @@
 import "./App.css";
-import { flushSync } from "react-dom";
 import Header from "./components/Header/Header";
 import MenuFilters from "./components/MenuFilters/MenuFilters";
 import Panel from "./components/Panel/Panel";
@@ -69,7 +68,7 @@ export default function App() {
   const streetInputRef = useRef(null);
   const cityInputRef = useRef(null);
 
-  const cartLineRefs = useRef(new Map());
+  const cartSectionRef = useRef(null);
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -190,43 +189,31 @@ export default function App() {
     }, 300);
   }
 
-  function handleAddToCart(item) {
-    flushSync(() => {
-      setCart((prevCart) => {
-        const exists = prevCart.some((product) => product.id === item.id);
+  function handleAddToCart(item, quantity = 1) {
+    setCart((prevCart) => {
+      const exists = prevCart.some((product) => product.id === item.id);
 
-        if (exists) {
-          const updateCart = prevCart.map((product) => {
-            if (product.id === item.id) {
-              return {
-                ...product,
-                quantity: product.quantity + 1,
-              };
-            } else {
-              return product;
-            }
-          });
+      if (exists) {
+        return prevCart.map((product) =>
+          product.id === item.id
+            ? { ...product, quantity: product.quantity + quantity }
+            : product,
+        );
+      }
 
-          return updateCart;
-        } else {
-          return [...prevCart, { ...item, quantity: 1 }];
-        }
-      });
+      return [...prevCart, { ...item, quantity }];
     });
 
-    const node = cartLineRefs.current.get(item.id);
-
-    if (node) {
-      node.scrollIntoView({
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      cartSectionRef.current?.scrollIntoView({
         behavior: "smooth",
-        block: "nearest",
+        block: "start",
       });
     }
   }
 
   function handleQuickAdd(item) {
-    handleAddToCart(item);
-    handleAddToCart(item);
+    handleAddToCart(item, 2);
   }
 
   function handleIncrease(id) {
@@ -411,20 +398,21 @@ export default function App() {
         </div>
 
         <div className="right-panel">
-          <Panel title="Your Cart">
-            <Cart
-              cart={cart}
-              onIncrease={handleIncrease}
-              onDecrease={handleDecrease}
-              onClear={handleClear}
-              cartLineRefs={cartLineRefs}
-            />
-            <OrderSummary
-              subtotal={subtotal}
-              discount={discount}
-              total={total}
-            />
-          </Panel>
+          <div className="cart-section" ref={cartSectionRef}>
+            <Panel title="Your Cart">
+              <Cart
+                cart={cart}
+                onIncrease={handleIncrease}
+                onDecrease={handleDecrease}
+                onClear={handleClear}
+              />
+              <OrderSummary
+                subtotal={subtotal}
+                discount={discount}
+                total={total}
+              />
+            </Panel>
+          </div>
 
           <Panel title="Checkout">
             {status === "idle" && (
